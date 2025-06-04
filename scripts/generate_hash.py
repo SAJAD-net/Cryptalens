@@ -2,6 +2,7 @@
 
 import hashlib
 import csv
+from Crypto.Hash import MD4
 
 
 def generate_hash(samples):
@@ -26,7 +27,7 @@ def generate_hash(samples):
         results.append((sha512_hash, 'SHA-512'))
 
         # NTLM
-        ntlm_hash = hashlib.new('md4', password.encode('utf-16le')).hexdigest()
+        ntlm_hash = MD4.new(password.encode('utf-16le')).hexdigest()
         results.append((ntlm_hash, 'NTLM'))
 
     return results
