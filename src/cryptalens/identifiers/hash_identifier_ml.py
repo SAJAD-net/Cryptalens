@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, accuracy_score
 import string
 import joblib
 
@@ -25,28 +25,39 @@ def extract_features(hash_str):
     return features
 
 
-def main():
-    data = pd.read_csv("../../../data/hashes_dataset.csv")
-    df = pd.DataFrame(data, columns=["hash", "algorithm"])
+def prepare_features(df: pd.DataFrame):
+    features = df['hash'].apply(extract_features)
+    X = pd.DataFrame(features.tolist())
+    y = df['algorithm']
+    return X, y
 
-    # Extract features for dataset
-    X = pd.DataFrame([extract_features(h) for h in df["hash"]])
-    y = df["algorithm"]
 
+def train_model(X, y, test_size=0.2, random_state=42):
     # Train/test split
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=test_size, random_state=random_state, startify=y)
 
     # Train classifier
-    clf = RandomForestClassifier(n_estimators=100, random_state=42)
-    clf.fit(X_train, y_train)
+    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    model.fit(X_train, y_train)
 
     # Predict & evaluate
-    y_pred = clf.predict(X_test)
-    print(classification_report(y_test, y_pred))
+    y_pred = model.predict(X_test)
+    acc = accuracy_score(y_test, y_pred)
+    report = classification_report(y_test, y_pred)
 
-    joblib.dump(clf, "hash_identifier_model.pkl")
-    print("Model saved as hash_identifier_model.pkl")
+    return model, acc, report
 
 
-if __name__ == "__main__":
-    main()
+def save_model(model, path):
+    joblib.dump(model, path)
+
+
+def load_model(path):
+    return joblib.load(path)
+
+
+def predict(model, hash_str: str):
+    features = extract_features(hash_str)
+    X = pd.DataFrame([features])
+    return model.predict(X)[0]
