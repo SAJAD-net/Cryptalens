@@ -26,7 +26,7 @@ def extract_features(hash_str):
 
 
 def main():
-    data = pd.read_csv("../../data/hashes_dataset.csv")
+    data = pd.read_csv("../../../data/hashes_dataset.csv")
     df = pd.DataFrame(data, columns=["hash", "algorithm"])
 
     # Extract features for dataset
