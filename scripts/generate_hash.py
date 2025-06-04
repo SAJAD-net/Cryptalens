@@ -33,11 +33,11 @@ def generate_hash(samples):
 
 
 if __name__ == "__main__":
-    with open("common_10000.txt", "r") as file:
+    with open("../data/darkweb2017_top-10000.txt", "r") as file:
         sample_passwords = file.readlines()
     hashes = generate_hash(sample_passwords)
 
-    with open("hashes_dataset.csv", "w", newline="") as csvfile:
+    with open("../data/hashes_dataset.csv", "w", newline="") as csvfile:
         csv_writer = csv.writer(csvfile)
         csv_writer.writerow(['hash', 'algorithm'])  # header row
         csv_writer.writerows(hashes)
