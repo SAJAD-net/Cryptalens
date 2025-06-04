@@ -35,7 +35,7 @@ def prepare_features(df: pd.DataFrame):
 def train_model(X, y, test_size=0.2, random_state=42):
     # Train/test split
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=test_size, random_state=random_state, startify=y)
+        X, y, test_size=test_size, random_state=random_state, stratify=y)
 
     # Train classifier
     model = RandomForestClassifier(n_estimators=100, random_state=42)
